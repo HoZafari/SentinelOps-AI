@@ -22,3 +22,20 @@ def test_benign_event_is_low_and_retained():
     result = TriageService().triage(event("heartbeat", {}))
     assert result.severity == Severity.LOW
     assert not result.requires_human_approval
+
+
+def test_malformed_failure_count_does_not_crash():
+    result = TriageService().triage(event("authentication_failure", {"failures_5m": "many"}))
+    assert any(item.rule_id == "SOC-DATA-001" for item in result.detections)
+    assert result.severity == Severity.MEDIUM
+
+
+def test_non_string_process_names_are_flagged():
+    result = TriageService().triage(event("process_execution", {"parent_process": 12, "child_process": None}))
+    assert any(item.rule_id == "SOC-DATA-001" for item in result.detections)
+
+
+def test_new_country_detection_has_triage_recommendations():
+    result = TriageService().triage(event("cloud_credential_use", {"new_country": "true"}))
+    assert any(item.rule_id == "SOC-IAM-002" for item in result.detections)
+    assert any("device posture" in item for item in result.recommended_actions)
