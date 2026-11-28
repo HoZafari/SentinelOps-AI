@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+[project]
+name = "sentinelops-ai"
+version = "0.1.0"
+description = "Agent-assisted SOC triage, detection engineering, and controlled response reference implementation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Hossein Zafari" }]
+dependencies = []
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.6", "mypy>=1.11"]
+[tool.hatch.build.targets.wheel]
+packages = ["src/sentinelops"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+[tool.ruff]
+line-length = 100
+target-version = "py311"
