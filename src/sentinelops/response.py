@@ -40,11 +40,15 @@ class ResponseGate:
             request.incident_id, request.action, request.target, request.requested_by, request.rationale
         )):
             return ResponseDecision(False, "denied", "Required response fields must be non-empty strings.")
+        if request.requested_by != request.requested_by.strip():
+            return ResponseDecision(False, "denied", "Requester identity must be canonical.")
         if request.action not in self.SUPPORTED_ACTIONS:
             return ResponseDecision(False, "denied", "Unknown response action is denied by default.")
         if request.action in self.DESTRUCTIVE:
-            if not approved_by or not approved_by.strip():
+            if approved_by is None:
                 return ResponseDecision(False, "pending_approval", "Destructive response requires human approval.")
+            if not isinstance(approved_by, str) or not approved_by or approved_by.strip() != approved_by:
+                return ResponseDecision(False, "denied", "Reviewer identity must be canonical.")
             if approved_by.strip() == request.requested_by:
                 return ResponseDecision(False, "denied", "Requester cannot approve their own response.")
         return ResponseDecision(True, "authorised_for_execution", "Known response action passed the policy gate.")

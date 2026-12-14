@@ -34,3 +34,13 @@ def test_known_non_destructive_action_is_permitted():
 def test_empty_target_is_denied():
     request = ResponseRequest("inc-1", "create_ticket", "", "agent-1", "reason")
     assert not ResponseGate().evaluate(request).permitted
+
+def test_whitespace_requester_cannot_bypass_separation_of_duties():
+    request = ResponseRequest("inc-1", "isolate_endpoint", "host-1", "agent-1 ", "reason")
+    assert not ResponseGate().evaluate(request, approved_by="agent-1").permitted
+
+def test_invalid_reviewer_type_fails_closed():
+    assert not ResponseGate().evaluate(req(), approved_by=42).permitted
+
+def test_noncanonical_reviewer_denied():
+    assert not ResponseGate().evaluate(req(), approved_by=" analyst-7 ").permitted
