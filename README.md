@@ -1,5 +1,9 @@
 # SentinelOps AI
 
+[![CI](https://github.com/HoZafari/SentinelOps-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/HoZafari/SentinelOps-AI/actions/workflows/ci.yml)
+
+**Part of the [five-project agent security portfolio](https://github.com/HoZafari/AgentShield/blob/main/docs/PORTFOLIO.md).**
+
 **Agent-assisted security operations: detection engineering, incident triage, and policy-gated response.** This project demonstrates how to apply deterministic security analytics and agent workflows without granting an AI agent unrestricted authority over production infrastructure.
 
 > Status: research-grade reference implementation. Current release includes baseline detections, MITRE ATT&CK technique mapping, triage recommendations, and a human-approval gate. It does not connect to a live SIEM or execute containment actions.
@@ -12,7 +16,11 @@
 - Severity-based triage and explainable response recommendations.
 - Human approval for destructive response actions.
 - Separation of requester and approver identities.
-- Explicit no-execution design: response gate authorises a downstream executor but does not perform the action.
+- Proof-bound dispatch to explicitly registered handlers; no live containment connectors are provided.
+
+## Verified response execution
+
+The response executor snapshots parameters as immutable JSON and validates the exact action grant before dispatch. See [execution boundary](docs/RESPONSE_EXECUTION.md) and [action proof integration](docs/proof-carrying-actions-integration.md).
 
 ## Architecture
 
