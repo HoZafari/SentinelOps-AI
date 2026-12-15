@@ -11,7 +11,7 @@ license = { text = "Apache-2.0" }
 authors = [{ name = "Hossein Zafari" }]
 dependencies = []
 [project.optional-dependencies]
-dev = ["pytest>=8.3", "ruff>=0.6", "mypy>=1.11"]
+dev = ["pytest>=8.3", "ruff>=0.17.7", "mypy>=1.11"]
 [tool.hatch.build.targets.wheel]
 packages = ["src/sentinelops"]
 [tool.pytest.ini_options]
